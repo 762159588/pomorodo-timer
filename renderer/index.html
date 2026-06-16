@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="app-title">🍅 番茄钟</h1>
+      <div class="header-controls">
+        <button id="btn-always-on-top" class="icon-btn" title="窗口置顶">📌</button>
+        <button id="btn-minimize-tray" class="icon-btn" title="最小化到托盘">➖</button>
+      </div>
+    </div>
+
+    <!-- Phase indicator -->
+    <div class="phase-indicator" id="phase-indicator">准备就绪</div>
+
+    <!-- Timer circle -->
+    <div class="timer-container">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+        <circle class="progress-ring-fill" cx="100" cy="100" r="90" id="progress-ring" />
+      </svg>
+      <div class="timer-display" id="timer-display">25:00</div>
+    </div>
+
+    <!-- Session counter -->
+    <div class="session-counter" id="session-counter">
+      已完成: <span id="session-count">0</span> 个番茄
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="btn-start" class="btn btn-primary">开始专注</button>
+      <button id="btn-reset" class="btn btn-secondary">重置</button>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings">
+      <div class="settings-toggle" id="settings-toggle">⚙️ 设置</div>
+      <div class="settings-panel" id="settings-panel" style="display: none;">
+        <div class="setting-row">
+          <label for="setting-work">专注时长 (分钟)</label>
+          <input type="number" id="setting-work" min="1" max="120" value="25">
+        </div>
+        <div class="setting-row">
+          <label for="setting-short-break">短休息 (分钟)</label>
+          <input type="number" id="setting-short-break" min="1" max="30" value="5">
+        </div>
+        <div class="setting-row">
+          <label for="setting-long-break">长休息 (分钟)</label>
+          <input type="number" id="setting-long-break" min="1" max="60" value="15">
+        </div>
+        <div class="setting-row">
+          <label for="setting-interval">长休息间隔 (次)</label>
+          <input type="number" id="setting-interval" min="1" max="10" value="4">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../src/timer-state.js" type="module"></script>
+  <script src="../src/audio.js" type="module"></script>
+  <script src="renderer.js" type="module"></script>
+</body>
+</html>
